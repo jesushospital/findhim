@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="병동 일러스트">
+  <!-- 벽과 바닥 -->
+  <rect width="1200" height="250" fill="#eaf4ff"/>
+  <rect y="250" width="1200" height="550" fill="#f8fafc"/>
+  <line x1="0" y1="250" x2="1200" y2="250" stroke="#cbd5e1" stroke-width="4"/>
+
+  <!-- 병동 표지판 -->
+  <rect x="46" y="34" width="225" height="54" rx="14" fill="#0284c7"/>
+  <text x="158" y="69" font-family="sans-serif" font-size="25" font-weight="800" fill="#ffffff" text-anchor="middle">병동 (WARD)</text>
+
+  <!-- 창문 -->
+  <rect x="860" y="52" width="260" height="145" rx="12" fill="#e0f2fe" stroke="#94a3b8" stroke-width="4"/>
+  <line x1="990" y1="52" x2="990" y2="197" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="860" y1="125" x2="1120" y2="125" stroke="#94a3b8" stroke-width="3"/>
+
+  <!-- [안전 1] 중앙 상단 간호사실(스테이션) -->
+  <rect x="350" y="210" width="280" height="96" rx="16" fill="#ffffff" stroke="#38bdf8" stroke-width="3.5"/>
+  <g transform="translate(490, 185)">
+    <circle cx="0" cy="-22" r="20" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-19" y="0" width="38" height="48" rx="12" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
+  </g>
+  <text x="490" y="268" font-family="sans-serif" font-size="16" font-weight="700" fill="#0369a1" text-anchor="middle">간호사실 스테이션</text>
+
+  <!-- [안전 2] 좌측 입원 침대 & 문진 간호사 -->
+  <rect x="90" y="395" width="240" height="120" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+  <rect x="104" y="415" width="44" height="80" rx="10" fill="#e0f2fe"/>
+  <circle cx="170" cy="454" r="20" fill="#fed7aa" stroke="#475569" stroke-width="2"/>
+  <rect x="195" y="428" width="115" height="52" rx="14" fill="#bae6fd"/>
+  <g transform="translate(275, 368)">
+    <circle cx="0" cy="-22" r="20" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="54" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="2.5"/>
+  </g>
+
+  <!-- [안전 3] 좌하단 안전 폐기 간호사 -->
+  <rect x="175" y="620" width="46" height="62" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+  <rect x="171" y="612" width="54" height="10" rx="3" fill="#ef4444"/>
+  <g transform="translate(256, 600)">
+    <circle cx="0" cy="-22" r="20" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="62" rx="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+  </g>
+
+  <!-- ★ [정답 구역: 중심 약 x=768 (64.0%), y=464 (58.0%)] 처치 카트 옆에서 양손으로 주사침을 리캐핑(Recapping)하는 간호사 ★ -->
+  <!-- 처치 카트 -->
+  <rect x="612" y="456" width="122" height="114" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/>
+  <line x1="612" y1="504" x2="734" y2="504" stroke="#bae6fd" stroke-width="3"/>
+  <circle cx="634" cy="582" r="10" fill="#475569"/>
+  <circle cx="712" cy="582" r="10" fill="#475569"/>
+  <!-- 카트 옆 안전 폐기물통이 있는데도 안 씀 -->
+  <rect x="628" y="414" width="38" height="42" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+  <rect x="625" y="408" width="44" height="8" rx="2" fill="#ef4444"/>
+  <text x="673" y="614" font-family="sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">처치 카트</text>
+
+  <!-- 양손으로 주사기와 뚜껑을 맞추는(리캐핑) 간호사 -->
+  <g transform="translate(778, 434)">
+    <circle cx="0" cy="-28" r="23" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <!-- 집중해 아래 손 보는 눈 -->
+    <circle cx="-7" cy="-24" r="2.5" fill="#1e293b"/>
+    <circle cx="7" cy="-24" r="2.5" fill="#1e293b"/>
+    <!-- 간호사 유니폼 -->
+    <rect x="-24" y="0" width="48" height="82" rx="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+    <!-- 양팔을 앞으로 모아 리캐핑 자세 -->
+    <line x1="-22" y1="22" x2="-28" y2="48" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+    <line x1="22" y1="22" x2="28" y2="48" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+    <!-- 왼손: 주사기 본체 + 노출된 바늘 -->
+    <rect x="-42" y="44" width="28" height="10" rx="2" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <line x1="-14" y1="49" x2="4" y2="49" stroke="#475569" stroke-width="2.5"/>
+    <!-- 오른손: 바늘 뚜껑(캡)을 바늘 끝에 씌우려 함 -->
+    <polygon points="8,44 34,46 34,52 8,54" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+    <!-- 작은 화살표(양손 접근 동작 강조) -->
+    <line x1="-6" y1="35" x2="4" y2="35" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="18" y1="35" x2="8" y2="35" stroke="#ef4444" stroke-width="2.5"/>
+  </g>
+
+  <!-- [안전 4] 우측 병상 & 수액 확인 간호사 -->
+  <rect x="920" y="430" width="220" height="114" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+  <!-- IV 폴대 -->
+  <line x1="946" y1="315" x2="946" y2="430" stroke="#64748b" stroke-width="4"/>
+  <rect x="935" y="325" width="22" height="34" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <g transform="translate(1030, 396)">
+    <circle cx="0" cy="-22" r="20" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="54" rx="12" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
+  </g>
+
+  <text x="1168" y="775" font-family="sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">임시 일러스트 (병동) · 실제 이미지 교체 가능</text>
+</svg>

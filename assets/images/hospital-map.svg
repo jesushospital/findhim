@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="병원 조감도 일러스트">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6f4f9"/>
+      <stop offset="100%" stop-color="#d7f0eb"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f7fa"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f4c6c" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="1200" height="800" fill="url(#bgSky)"/>
+  <!-- 장식 나무/조경 -->
+  <circle cx="70" cy="110" r="34" fill="#9cd8c8" opacity="0.7"/>
+  <circle cx="110" cy="85" r="24" fill="#7fc9b6" opacity="0.65"/>
+  <circle cx="1125" cy="110" r="36" fill="#9cd8c8" opacity="0.7"/>
+  <circle cx="1145" cy="705" r="32" fill="#8ad2be" opacity="0.65"/>
+  <circle cx="72" cy="710" r="28" fill="#8ad2be" opacity="0.65"/>
+
+  <!-- 병원 외곽 건물 -->
+  <rect x="88" y="68" width="1024" height="664" rx="34" fill="url(#floorGrad)" stroke="#7ab8cf" stroke-width="5" filter="url(#cardShadow)"/>
+
+  <!-- 중앙 복도 (십자 복도) -->
+  <rect x="440" y="96" width="320" height="608" rx="18" fill="#eef6fa"/>
+  <rect x="116" y="346" width="968" height="108" rx="18" fill="#eef6fa"/>
+
+  <!-- 1. 응급실 구역 (좌상단) -->
+  <rect x="120" y="102" width="330" height="232" rx="22" fill="#fff5f5" stroke="#fca5a5" stroke-width="3"/>
+  <rect x="144" y="124" width="116" height="34" rx="10" fill="#ef4444"/>
+  <text x="202" y="147" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">응급실 ER</text>
+  <!-- 응급 침대 아이콘 -->
+  <rect x="150" y="210" width="92" height="50" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="2.5"/>
+  <rect x="158" y="218" width="24" height="34" rx="6" fill="#fee2e2"/>
+  <rect x="330" y="210" width="92" height="50" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="2.5"/>
+  <rect x="390" y="218" width="24" height="34" rx="6" fill="#fee2e2"/>
+  <!-- 응급 십자 마크 -->
+  <rect x="384" y="128" width="34" height="12" rx="3" fill="#ef4444" opacity="0.8"/>
+  <rect x="395" y="117" width="12" height="34" rx="3" fill="#ef4444" opacity="0.8"/>
+
+  <!-- 2. 검사실 구역 (우상단) -->
+  <rect x="750" y="102" width="330" height="232" rx="22" fill="#f0fdfa" stroke="#5eead4" stroke-width="3"/>
+  <rect x="774" y="124" width="124" height="34" rx="10" fill="#0d9488"/>
+  <text x="836" y="147" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">검사실 LAB</text>
+  <!-- 채혈대/검사대 -->
+  <rect x="780" y="206" width="125" height="56" rx="10" fill="#ffffff" stroke="#2dd4bf" stroke-width="2.5"/>
+  <rect x="935" y="206" width="115" height="56" rx="10" fill="#ffffff" stroke="#2dd4bf" stroke-width="2.5"/>
+  <!-- 시험관 랙 -->
+  <rect x="802" y="220" width="8" height="26" rx="4" fill="#0ea5e9"/>
+  <rect x="818" y="220" width="8" height="26" rx="4" fill="#ef4444"/>
+  <rect x="834" y="220" width="8" height="26" rx="4" fill="#14b8a6"/>
+
+  <!-- 4. 수술실 구역 (중앙) -->
+  <rect x="466" y="276" width="268" height="248" rx="26" fill="#eff6ff" stroke="#60a5fa" stroke-width="3.5"/>
+  <rect x="536" y="298" width="128" height="34" rx="10" fill="#2563eb"/>
+  <text x="600" y="321" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">수술실 OR</text>
+  <!-- 수술대 -->
+  <rect x="525" y="378" width="150" height="68" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5"/>
+  <circle cx="600" cy="412" r="24" fill="#dbeafe" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- 3. 병동 구역 (좌하단) -->
+  <rect x="120" y="468" width="330" height="232" rx="22" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="3"/>
+  <rect x="144" y="490" width="128" height="34" rx="10" fill="#0284c7"/>
+  <text x="208" y="513" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">병동 WARD</text>
+  <!-- 입원 병상 -->
+  <rect x="150" y="568" width="110" height="58" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="158" y="576" width="26" height="42" rx="6" fill="#e0f2fe"/>
+  <rect x="315" y="568" width="106" height="58" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="323" y="576" width="26" height="42" rx="6" fill="#e0f2fe"/>
+
+  <!-- 5. 중환자실 구역 (우하단) -->
+  <rect x="750" y="468" width="330" height="232" rx="22" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="3"/>
+  <rect x="774" y="490" width="156" height="34" rx="10" fill="#7c3aed"/>
+  <text x="852" y="513" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">중환자실 ICU</text>
+  <!-- 집중치료 침상 및 환자 모니터 -->
+  <rect x="782" y="564" width="132" height="64" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="2.5"/>
+  <rect x="792" y="574" width="28" height="44" rx="6" fill="#ede9fe"/>
+  <rect x="940" y="558" width="70" height="50" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
+  <polyline points="948,586 962,586 968,570 976,596 984,582 1002,582" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+
+  <!-- 병원 중앙 안내 표시 -->
+  <rect x="498" y="114" width="204" height="54" rx="16" fill="#0f766e"/>
+  <text x="600" y="147" font-family="sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">SAFE HOSPITAL</text>
+
+  <!-- 안내문 -->
+  <rect x="462" y="646" width="276" height="40" rx="20" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+  <text x="600" y="672" font-family="sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">구역 핀을 눌러 위험 행동을 찾아보세요</text>
+
+  <!-- 은은한 임시 이미지 안내 -->
+  <text x="1096" y="756" font-family="sans-serif" font-size="13" fill="#64748b" text-anchor="end">임시 병원 조감도 · 실제 일러스트 교체 가능</text>
+</svg>

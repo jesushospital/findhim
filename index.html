@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>안전한 병원 만들기: 주사침 위험 행동을 찾아라!</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 관리자 디버그 모드 상단 알림 바 (?debug=true 접속 시 표시) -->
+  <div id="debug-banner" class="debug-banner hidden" role="region" aria-label="관리자 디버그 모드">
+    <div class="debug-banner__left">
+      <span class="debug-badge">DEBUG</span>
+      <span>좌표 확인 모드 활성화됨</span>
+    </div>
+    <div class="debug-banner__actions">
+      <button type="button" id="btn-debug-autofill" class="debug-mini-btn">테스트 자동입력</button>
+      <button type="button" id="btn-debug-toggle-target" class="debug-mini-btn">정답영역 표시: ON</button>
+      <button type="button" id="btn-debug-pause-timer" class="debug-mini-btn">타이머 정지</button>
+    </div>
+  </div>
+
+  <!-- ===================== 1. 시작 화면 ===================== -->
+  <section id="screen-start" class="screen screen--active" aria-labelledby="game-main-title">
+    <div class="start-container">
+      <div class="start-card">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+            <rect width="48" height="48" rx="14" fill="url(#shieldGrad)" />
+            <path d="M24 10L35 14.5V23.5C35 30.8 30.2 36.8 24 39C17.8 36.8 13 30.8 13 23.5V14.5L24 10Z" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="2.2" />
+            <path d="M24 17V31M17 24H31" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#0284c7" />
+                <stop offset="1" stop-color="#0d9488" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="eyebrow">감염관리실 · 주사침 찔림 예방 교육</p>
+        <h1 id="game-main-title" class="start-title">
+          안전한 병원 만들기:<br />
+          <span>주사침 위험 행동을 찾아라!</span>
+        </h1>
+        <p id="game-subtitle" class="start-subtitle">
+          병원 내 5개 구역을 둘러보며 주사침 찔림 위험 행동을 찾아 예방 수칙을 익혀보세요.
+        </p>
+
+        <div class="how-to-strip" aria-label="참여 방법">
+          <div class="how-to-item">
+            <span class="how-to-num">1</span>
+            <span>5개 구역 선택</span>
+          </div>
+          <div class="how-to-item">
+            <span class="how-to-num">2</span>
+            <span>30초 내 위험 행동 터치</span>
+          </div>
+          <div class="how-to-item">
+            <span class="how-to-num">3</span>
+            <span>예방 수칙 확인 · 수료</span>
+          </div>
+        </div>
+
+        <form id="start-form" class="start-form" novalidate>
+          <div class="form-group">
+            <label for="input-department">부서 <span class="req">*</span></label>
+            <input
+              type="text"
+              id="input-department"
+              name="department"
+              placeholder="예: 응급의학과, 5병동, 진단검사의학과"
+              autocomplete="organization-title"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-employee-id">사번 <span class="req">*</span></label>
+              <input
+                type="text"
+                id="input-employee-id"
+                name="employeeId"
+                placeholder="예: 20240101"
+                inputmode="text"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-name">이름 <span class="req">*</span></label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                placeholder="예: 홍길동"
+                autocomplete="name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- 그림체(테마) 선택 -->
+          <div class="form-group">
+            <label id="theme-selector-label">그림체(테마) 선택</label>
+            <div id="theme-selector" class="theme-selector" role="radiogroup" aria-labelledby="theme-selector-label">
+              <button
+                type="button"
+                class="theme-option theme-option--active"
+                data-theme="themeA"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="theme-option__top">
+                  <span class="theme-option__badge">테마 A</span>
+                  <span class="theme-option__check" aria-hidden="true">✓</span>
+                </span>
+                <strong class="theme-option__name">깔끔한 일러스트 버전</strong>
+                <span class="theme-option__desc">밝고 선명한 병원 일러스트</span>
+              </button>
+
+              <button
+                type="button"
+                class="theme-option"
+                data-theme="themeB"
+                role="radio"
+                aria-checked="false"
+              >
+                <span class="theme-option__top">
+                  <span class="theme-option__badge">테마 B</span>
+                  <span class="theme-option__check" aria-hidden="true">✓</span>
+                </span>
+                <strong class="theme-option__name">월리를 찾아라 버전</strong>
+                <span class="theme-option__desc">복잡하고 재미있는 숨은그림찾기</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="start-error" class="form-error hidden" role="alert"></p>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--full">
+            교육 시작하기
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. 병원 조감도(메인 맵) 화면 ===================== -->
+  <section id="screen-map" class="screen" aria-labelledby="map-screen-title">
+    <header class="top-header">
+      <div class="top-header__inner">
+        <div class="user-chip">
+          <span class="user-chip__dot" aria-hidden="true"></span>
+          <span id="map-user-info" class="user-chip__text">-</span>
+        </div>
+
+        <div class="progress-pill" aria-live="polite">
+          <span class="progress-pill__label">진행 현황</span>
+          <strong id="map-progress-text" class="progress-pill__count">0 / 5 완료</strong>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="map-progress-bar" class="progress-track__fill" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <main class="map-main">
+      <div class="map-intro">
+        <div class="map-intro__top">
+          <h2 id="map-screen-title" class="section-title">병원 조감도</h2>
+          <div class="map-theme-bar">
+            <span id="map-theme-badge" class="map-theme-badge">🎨 깔끔한 일러스트 버전</span>
+            <button type="button" id="btn-change-theme" class="btn-text-link">테마 변경</button>
+          </div>
+        </div>
+        <p class="section-desc">
+          각 구역을 눌러 제한시간 30초 안에 <strong>주사침 위험 행동</strong>을 찾아보세요. 완료한 구역도 다시 들어갈 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 조감도 이미지 + 구역 선택 버튼 오버레이 -->
+      <div class="map-board-card">
+        <div id="map-fallback-notice" class="map-fallback-notice hidden">
+          임시 조감도 표시 중 · 실제 이미지를 <code id="map-expected-path"></code> 에 넣으면 자동 교체됩니다.
+        </div>
+        <div id="map-stage" class="map-stage">
+          <img
+            id="hospital-map-img"
+            src="./assets/images/hospital-map.svg"
+            alt="병원 조감도"
+            class="map-image"
+            draggable="false"
+          />
+          <div id="map-pins" class="map-pins" aria-label="병원 구역 선택 핀"></div>
+        </div>
+        <!-- 디버그 모드 시 조감도 핀 좌표 표시 -->
+        <div id="map-debug-coords" class="map-debug-coords hidden">
+          조감도 클릭 좌표: <strong id="map-debug-text">이미지를 클릭하세요</strong>
+        </div>
+      </div>
+
+      <!-- 모바일에서도 오터치 없이 누를 수 있는 구역 목록 -->
+      <div id="zone-list" class="zone-list" aria-label="5개 구역 목록"></div>
+
+      <!-- 5개 모두 완료 시 수료 화면 바로가기 -->
+      <div id="map-complete-cta" class="map-complete-cta hidden">
+        <button type="button" id="btn-go-complete" class="btn btn--success btn--lg btn--full">
+          🎉 모든 구역 완료! 수료 결과 화면 보기
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== 3. 구역별 게임 화면 ===================== -->
+  <section id="screen-game" class="screen screen--game" aria-labelledby="game-zone-title">
+    <header class="game-topbar">
+      <div class="game-topbar__left">
+        <button type="button" id="btn-back-map" class="btn-icon-text" aria-label="조감도로 돌아가기">
+          <span aria-hidden="true">←</span>
+          <span>조감도</span>
+        </button>
+        <div class="zone-heading">
+          <h2 id="game-zone-title" class="zone-heading__title">응급실</h2>
+          <span id="game-zone-replay-badge" class="replay-badge hidden">완료 구역 · 재도전</span>
+        </div>
+      </div>
+
+      <div class="game-topbar__right">
+        <div id="timer-box" class="timer-box" role="timer" aria-live="off">
+          <span class="timer-box__icon" aria-hidden="true">⏱</span>
+          <span id="timer-text" class="timer-box__text">30초</span>
+        </div>
+        <button type="button" id="btn-hint" class="btn btn--hint">
+          <span aria-hidden="true">💡</span> 힌트
+        </button>
+      </div>
+    </header>
+
+    <!-- 관리자 디버그 패널 (?debug=true일 때만 표시, 상단 고정) -->
+    <div id="debug-panel" class="debug-panel hidden" role="region" aria-label="좌표 확인 결과">
+      <div class="debug-panel__info">
+        <span class="debug-panel__title">클릭 좌표:</span>
+        <code id="debug-coords-code">이미지 아무 곳이나 클릭하세요</code>
+      </div>
+      <button type="button" id="btn-copy-coords" class="debug-copy-btn" disabled>복사</button>
+    </div>
+
+    <!-- 구역 입장 상단 안내 문구 -->
+    <div id="stage-guide-bar" class="stage-guide-bar" role="note">
+      <span class="stage-guide-bar__text">🔍 화면을 확대하거나 가로로 돌려 찾아보세요!</span>
+      <button type="button" id="btn-close-guide" class="stage-guide-bar__close" aria-label="안내 닫기">✕</button>
+    </div>
+
+    <!-- 힌트 배너 -->
+    <div id="hint-banner" class="hint-banner hidden" role="status" aria-live="polite">
+      <span class="hint-banner__tag">HINT</span>
+      <p id="hint-text" class="hint-banner__text"></p>
+      <button type="button" id="btn-close-hint" class="hint-banner__close" aria-label="힌트 닫기">✕</button>
+    </div>
+
+    <!-- 오답 토스트 알림 -->
+    <div id="wrong-toast" class="toast hidden" role="status" aria-live="polite">
+      <span class="toast__icon" aria-hidden="true">🛡️</span>
+      <span id="wrong-toast-text">이 직원은 안전하게 일하고 있어요!</span>
+    </div>
+
+    <!-- 메인 일러스트 영역 (확대/드래그/핀치 줌 지원) -->
+    <div id="stage-viewport" class="stage-viewport">
+      <div id="stage-transform-layer" class="stage-transform-layer">
+        <div id="stage-image-box" class="stage-image-box">
+          <img
+            id="stage-image"
+            src=""
+            alt="구역 일러스트"
+            class="stage-image"
+            draggable="false"
+          />
+
+          <!-- 이미지 누락 시 깨짐 방지용 대체 영역 -->
+          <div id="stage-image-fallback" class="stage-image-fallback hidden">
+            <div class="fallback-inner">
+              <strong id="fallback-zone-name">구역 일러스트 준비 중</strong>
+              <p>실제 일러스트 이미지를 지정한 경로에 넣으면 자동으로 표시됩니다.</p>
+              <code id="fallback-image-path"></code>
+            </div>
+          </div>
+
+          <!-- 정답 강조 원형 애니메이션 -->
+          <div id="hit-marker" class="hit-marker hidden" aria-hidden="true">
+            <span class="hit-marker__pulse"></span>
+            <span class="hit-marker__ring"></span>
+            <span class="hit-marker__check">✓</span>
+          </div>
+
+          <!-- 오답 클릭 위치 표시 -->
+          <div id="miss-marker" class="miss-marker hidden" aria-hidden="true"></div>
+
+          <!-- 디버그 모드: 현재 설정된 정답 영역 표시 -->
+          <div id="debug-target-overlay" class="debug-target-overlay hidden" aria-hidden="true">
+            <span class="debug-target-label">정답 영역</span>
+          </div>
+
+          <!-- 디버그 모드: 방금 클릭한 좌표 핀 -->
+          <div id="debug-click-marker" class="debug-click-marker hidden" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- 우측 하단 줌 컨트롤 -->
+      <div class="zoom-controls" role="group" aria-label="화면 확대 축소">
+        <span id="zoom-level-badge" class="zoom-level-badge" aria-live="polite">100%</span>
+        <button type="button" id="btn-zoom-in" class="zoom-btn" aria-label="확대">＋</button>
+        <button type="button" id="btn-zoom-out" class="zoom-btn" aria-label="축소">－</button>
+        <button type="button" id="btn-zoom-reset" class="zoom-btn zoom-btn--reset" aria-label="원래 크기로 되돌리기">원래대로</button>
+      </div>
+    </div>
+
+    <footer class="game-footer">
+      <span>두 손가락으로 확대·축소 · 확대 후 한 손가락으로 드래그 이동</span>
+    </footer>
+  </section>
+
+  <!-- ===================== 4. 수료 완료 화면 ===================== -->
+  <section id="screen-complete" class="screen" aria-labelledby="complete-title">
+    <div class="complete-container">
+      <div class="complete-card">
+        <div class="complete-trophy" aria-hidden="true">🏅</div>
+        <p class="eyebrow">주사침 찔림 예방 교육 수료</p>
+        <h2 id="complete-title" class="complete-title">안전한 병원 수료 완료!</h2>
+        <p class="complete-desc">
+          병원 내 5개 구역의 주사침 위험 행동을 모두 찾아 올바른 예방 수칙을 확인했습니다.
+        </p>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-item__label">부서</span>
+            <strong id="complete-department" class="summary-item__value">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">사번</span>
+            <strong id="complete-employee-id" class="summary-item__value">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">이름</span>
+            <strong id="complete-name" class="summary-item__value">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">총 소요시간</span>
+            <strong id="complete-total-time" class="summary-item__value summary-item__value--accent">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">힌트 사용</span>
+            <strong id="complete-hints-used" class="summary-item__value">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">완료 일시</span>
+            <strong id="complete-timestamp" class="summary-item__value summary-item__value--sm">-</strong>
+          </div>
+          <div class="summary-item summary-item--full">
+            <span class="summary-item__label">선택 그림체(테마)</span>
+            <strong id="complete-theme" class="summary-item__value">-</strong>
+          </div>
+        </div>
+
+        <!-- 구역별 완료 내역 -->
+        <div class="complete-zones">
+          <h3 class="complete-zones__title">구역별 완료 기록</h3>
+          <ul id="complete-zone-records" class="complete-zone-records"></ul>
+        </div>
+
+        <!-- 구글 시트 자동 저장 상태 -->
+        <div id="sheet-status-box" class="sheet-status sheet-status--pending" role="status" aria-live="polite">
+          <div class="sheet-status__row">
+            <span id="sheet-status-icon" class="sheet-status__icon" aria-hidden="true">⏳</span>
+            <span id="sheet-status-text" class="sheet-status__text">교육 수료 기록을 저장하고 있습니다...</span>
+          </div>
+          <button type="button" id="btn-retry-save" class="btn btn--outline btn--sm hidden">다시 저장하기</button>
+        </div>
+
+        <!-- 디버그 모드: 전송 데이터 확인 -->
+        <pre id="complete-debug-payload" class="debug-payload hidden"></pre>
+
+        <div class="complete-actions">
+          <button type="button" id="btn-complete-to-map" class="btn btn--outline btn--full">
+            조감도 다시 보기 (복습)
+          </button>
+          <button type="button" id="btn-restart-all" class="btn btn--primary btn--full">
+            새 직원 교육 시작하기
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 모달 1: 감염관리 피드백 모달 ===================== -->
+  <div id="modal-feedback" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+    <div class="modal-card modal-card--feedback">
+      <div class="modal-header modal-header--success">
+        <span class="modal-badge">위험 행동 발견!</span>
+        <span id="feedback-time-badge" class="modal-time-badge">소요 12초</span>
+      </div>
+      <div class="modal-body">
+        <p id="feedback-zone-name" class="modal-zone-tag">응급실</p>
+        <h3 id="feedback-modal-title" class="modal-title">위험 행동 제목</h3>
+
+        <div class="feedback-box feedback-box--danger">
+          <span class="feedback-box__label">⚠️ 왜 위험한가요? · 올바른 예방 수칙</span>
+          <p id="feedback-detail" class="feedback-box__text"></p>
+        </div>
+
+        <div class="feedback-box feedback-box--safe">
+          <span class="feedback-box__label">✅ 핵심 안전 수칙</span>
+          <p id="feedback-rule" class="feedback-box__text"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-next-zone" class="btn btn--primary btn--lg btn--full">
+          다음 구역 찾기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 모달 2: 시간 초과 모달 ===================== -->
+  <div id="modal-timeout" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="timeout-modal-title">
+    <div class="modal-card modal-card--timeout">
+      <div class="timeout-icon" aria-hidden="true">⏰</div>
+      <h3 id="timeout-modal-title" class="modal-title modal-title--center">
+        시간이 초과되었습니다!<br />다시 도전해 보세요.
+      </h3>
+      <p class="modal-desc-center">
+        화면 확대(＋)나 <strong>힌트 버튼</strong>을 활용하면 위험 행동을 더 쉽게 찾을 수 있어요.
+      </p>
+      <div class="modal-footer modal-footer--stack">
+        <button type="button" id="btn-retry-stage" class="btn btn--primary btn--lg btn--full">
+          다시 도전하기
+        </button>
+        <button type="button" id="btn-timeout-to-map" class="btn btn--outline btn--full">
+          조감도로 돌아가기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

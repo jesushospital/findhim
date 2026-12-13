@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="처리실 일러스트">
+  <!-- 벽과 바닥 -->
+  <rect width="1200" height="250" fill="#f3f7fa"/>
+  <rect y="250" width="1200" height="550" fill="#f8fafc"/>
+  <line x1="0" y1="250" x2="1200" y2="250" stroke="#cbd5e1" stroke-width="4"/>
+
+  <!-- 처리실 표지판 -->
+  <rect x="46" y="34" width="290" height="54" rx="14" fill="#d97706"/>
+  <text x="191" y="69" font-family="sans-serif" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">처리실 (의료폐기물)</text>
+
+  <!-- 안내 포스터 (3/4 교체 수칙) -->
+  <rect x="420" y="55" width="210" height="125" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+  <text x="525" y="96" font-family="sans-serif" font-size="18" font-weight="800" fill="#b45309" text-anchor="middle">손상성 폐기물</text>
+  <text x="525" y="128" font-family="sans-serif" font-size="22" font-weight="800" fill="#dc2626" text-anchor="middle">3/4 선에서 교체!</text>
+  <text x="525" y="156" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">75~80% 초과 사용 금지</text>
+
+  <!-- [안전 1] 중앙 세척대 -->
+  <rect x="370" y="295" width="285" height="96" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+  <rect x="400" y="314" width="110" height="56" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+  <g transform="translate(565, 272)">
+    <circle cx="0" cy="-22" r="20" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="52" rx="12" fill="#0d9488" stroke="#0f766e" stroke-width="2.5"/>
+  </g>
+
+  <!-- [안전 2] 좌측: 3/4선에서 용기 교체하는 직원 (안전한 예시) -->
+  <rect x="135" y="475" width="90" height="120" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="3.5"/>
+  <line x1="135" y1="505" x2="225" y2="505" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <rect x="129" y="463" width="102" height="16" rx="5" fill="#16a34a"/>
+  <text x="180" y="545" font-family="sans-serif" font-size="14" font-weight="700" fill="#854d0e" text-anchor="middle">3/4 밀봉</text>
+  <g transform="translate(274, 495)">
+    <circle cx="0" cy="-22" r="21" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-19" y="0" width="38" height="62" rx="12" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+  </g>
+  <text x="220" y="630" font-family="sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">정상 교체 구역</text>
+
+  <!-- [안전 3] 우측 상단 멸균 보관장 -->
+  <rect x="860" y="255" width="230" height="115" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+  <g transform="translate(975, 232)">
+    <circle cx="0" cy="-20" r="19" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="46" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="2.5"/>
+  </g>
+
+  <!-- [안전 4] 중앙 하단 보호구(장갑) 정리 카트 -->
+  <rect x="445" y="565" width="170" height="90" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="470" y="582" width="54" height="32" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <g transform="translate(570, 540)">
+    <circle cx="0" cy="-20" r="19" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="50" rx="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+  </g>
+
+  <!-- ★ [정답 구역: 중심 약 x=912 (76.0%), y=488 (61.0%)] 가득 찬 의료폐기물 용기에 angio needle을 억지로 버리는 간호사 ★ -->
+  <!-- 작업대 -->
+  <rect x="755" y="520" width="310" height="125" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="3.5"/>
+
+  <!-- 넘칠 듯 가득 찬 손상성 폐기물 용기 (x 약 875, y 약 495) -->
+  <g transform="translate(875, 490)">
+    <!-- 용기 본체 -->
+    <rect x="-46" y="-20" width="92" height="118" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="3.5"/>
+    <!-- 3/4 경고선 -->
+    <line x1="-46" y1="8" x2="46" y2="8" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="0" y="42" font-family="sans-serif" font-size="14" font-weight="800" fill="#b45309" text-anchor="middle">손상성</text>
+    <text x="0" y="60" font-family="sans-serif" font-size="14" font-weight="800" fill="#b45309" text-anchor="middle">폐기물</text>
+    <!-- 열려 있는 빨간 입구 위로 넘쳐 나온 주사기/바늘들! -->
+    <rect x="-50" y="-28" width="100" height="14" rx="4" fill="#ef4444"/>
+    <!-- 삐죽삐죽 넘치는 바늘·주사기 더미 -->
+    <line x1="-30" y1="-26" x2="-46" y2="-56" stroke="#475569" stroke-width="3.5"/>
+    <rect x="-36" y="-44" width="14" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" transform="rotate(-24 -30 -32)"/>
+    <line x1="-4" y1="-26" x2="-12" y2="-66" stroke="#334155" stroke-width="3"/>
+    <rect x="-10" y="-52" width="14" height="24" rx="3" fill="#ffffff" stroke="#dc2626" stroke-width="2" transform="rotate(-8 -3 -40)"/>
+    <line x1="22" y1="-26" x2="38" y2="-62" stroke="#475569" stroke-width="3"/>
+    <rect x="14" y="-48" width="14" height="22" rx="3" fill="#fed7aa" stroke="#ea580c" stroke-width="2" transform="rotate(26 20 -36)"/>
+    <line x1="6" y1="-28" x2="26" y2="-52" stroke="#64748b" stroke-width="2.5"/>
+  </g>
+
+  <!-- 넘치는 용기에 angio needle을 억지로 밀어 넣는 간호사 -->
+  <g transform="translate(972, 462)">
+    <circle cx="0" cy="-26" r="22" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="-8" cy="-25" r="2.5" fill="#1e293b"/>
+    <circle cx="-1" cy="-25" r="2.5" fill="#1e293b"/>
+    <rect x="-22" y="0" width="44" height="74" rx="13" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+    <!-- 용기 입구로 뻗은 팔 + angio needle -->
+    <line x1="-20" y1="20" x2="-66" y2="-4" stroke="#fed7aa" stroke-width="10" stroke-linecap="round"/>
+    <!-- Angio needle (카테터/바늘) -->
+    <g transform="translate(-74, -10) rotate(-32)">
+      <rect x="-10" y="-5" width="18" height="10" rx="3" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+      <line x1="-26" y1="0" x2="-10" y2="0" stroke="#334155" stroke-width="2.5"/>
+      <line x1="8" y1="0" x2="18" y2="0" stroke="#ec4899" stroke-width="3"/>
+    </g>
+  </g>
+
+  <text x="910" y="676" font-family="sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">폐기물 집하 구역</text>
+  <text x="1168" y="775" font-family="sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">임시 일러스트 (처리실) · 실제 이미지 교체 가능</text>
+</svg>

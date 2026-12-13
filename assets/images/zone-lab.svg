@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="검사실 일러스트">
+  <!-- 벽과 바닥 -->
+  <rect width="1200" height="250" fill="#e6f7f5"/>
+  <rect y="250" width="1200" height="550" fill="#f8fafc"/>
+  <line x1="0" y1="250" x2="1200" y2="250" stroke="#cbd5e1" stroke-width="4"/>
+
+  <!-- 검사실 표지판 -->
+  <rect x="46" y="34" width="230" height="54" rx="14" fill="#0d9488"/>
+  <text x="161" y="69" font-family="sans-serif" font-size="25" font-weight="800" fill="#ffffff" text-anchor="middle">검사실 (LAB)</text>
+
+  <!-- 벽면 캐비닛 -->
+  <rect x="330" y="65" width="320" height="110" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="490" y1="65" x2="490" y2="175" stroke="#cbd5e1" stroke-width="3"/>
+  <rect x="740" y="65" width="380" height="110" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="930" y1="65" x2="930" y2="175" stroke="#cbd5e1" stroke-width="3"/>
+
+  <!-- 좌측 채혈대 (채혈실 영역) -->
+  <rect x="85" y="430" width="465" height="96" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="3.5"/>
+  <text x="318" y="556" font-family="sans-serif" font-size="16" font-weight="700" fill="#0f766e" text-anchor="middle">채혈대 · 검체 분주대</text>
+
+  <!-- [안전 1] 채혈대 좌측: 집중해서 채혈/정리하는 임상병리사 -->
+  <g transform="translate(170, 392)">
+    <circle cx="0" cy="-24" r="21" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-20" y="0" width="40" height="58" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <!-- 시선 아래(작업 집중) -->
+    <circle cx="-6" cy="-20" r="2.5" fill="#1e293b"/>
+    <circle cx="6" cy="-20" r="2.5" fill="#1e293b"/>
+  </g>
+  <!-- 시험관 랙 -->
+  <rect x="135" y="454" width="76" height="32" rx="6" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+  <rect x="148" y="440" width="8" height="24" rx="4" fill="#ef4444"/>
+  <rect x="164" y="440" width="8" height="24" rx="4" fill="#3b82f6"/>
+  <rect x="180" y="440" width="8" height="24" rx="4" fill="#10b981"/>
+
+  <!-- ★ [정답 구역: 중심 약 x=414 (34.5%), y=416 (52.0%)] 동료와 대화하며 검체 용기에 샘플을 담는 임상병리사 ★ -->
+  <!-- 검체 용기 & 분주 스포이드/바늘 -->
+  <rect x="372" y="450" width="24" height="40" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+  <rect x="374" y="468" width="20" height="20" rx="3" fill="#ef4444"/>
+  <rect x="406" y="456" width="52" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+
+  <!-- 옆을 쳐다보며 이야기하면서 샘플 담는 임상병리사 -->
+  <g transform="translate(396, 392)">
+    <circle cx="0" cy="-26" r="23" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <!-- 오른쪽(동료 방향)을 보는 눈과 말하는 입 -->
+    <circle cx="8" cy="-28" r="2.8" fill="#1e293b"/>
+    <circle cx="16" cy="-28" r="2.8" fill="#1e293b"/>
+    <ellipse cx="12" cy="-16" rx="5" ry="4" fill="#ef4444"/>
+    <!-- 가운 -->
+    <rect x="-22" y="0" width="44" height="62" rx="13" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+    <!-- 손은 검체 용기 위에서 주사기/피펫 조작 중(시선 이탈!) -->
+    <line x1="-14" y1="22" x2="-16" y2="54" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="-16" y1="54" x2="-10" y2="66" stroke="#0284c7" stroke-width="3"/>
+  </g>
+
+  <!-- 옆에서 함께 대화 중인 동료 직원 -->
+  <g transform="translate(486, 396)">
+    <circle cx="0" cy="-24" r="21" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="-8" cy="-26" r="2.5" fill="#1e293b"/>
+    <circle cx="-15" cy="-26" r="2.5" fill="#1e293b"/>
+    <rect x="-20" y="0" width="40" height="58" rx="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+  </g>
+  <!-- 수다 말풍선 -->
+  <rect x="386" y="294" width="136" height="44" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="454" y="321" font-family="sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">점심 뭐 먹을래?</text>
+  <polygon points="418,338 430,338 412,354" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- [안전 2] 우측 상단 현미경 검사 직원 -->
+  <rect x="740" y="340" width="380" height="90" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+  <!-- 현미경 -->
+  <path d="M845 365 L865 365 L865 320 L840 310" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+  <rect x="826" y="362" width="52" height="10" rx="4" fill="#475569"/>
+  <g transform="translate(925, 314)">
+    <circle cx="0" cy="-22" r="20" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-19" y="0" width="38" height="52" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  </g>
+  <text x="930" y="400" font-family="sans-serif" font-size="16" font-weight="600" fill="#475569" text-anchor="middle">현미경 · 자동 분석대</text>
+
+  <!-- [안전 3] 중앙 하단 바코드 검체 확인 직원 -->
+  <rect x="645" y="590" width="180" height="82" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <g transform="translate(735, 560)">
+    <circle cx="0" cy="-22" r="20" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="52" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="2.5"/>
+  </g>
+
+  <!-- [안전 4] 우측 하단 원심분리기 직원 -->
+  <rect x="930" y="575" width="150" height="95" rx="16" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+  <circle cx="1005" cy="622" r="26" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+  <g transform="translate(1055, 550)">
+    <circle cx="0" cy="-22" r="20" fill="#fed7aa" stroke="#334155" stroke-width="2.5"/>
+    <rect x="-18" y="0" width="36" height="54" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+  </g>
+
+  <text x="1168" y="775" font-family="sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">임시 일러스트 (검사실) · 실제 이미지 교체 가능</text>
+</svg>
