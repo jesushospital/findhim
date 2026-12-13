@@ -719,6 +719,8 @@
 
     els.modalFeedback.classList.remove('hidden');
     document.body.classList.add('modal-open');
+    const modalBody = els.modalFeedback.querySelector('.modal-body');
+    if (modalBody) modalBody.scrollTop = 0;
   }
 
   // ===================== 4. 수료 완료 화면 & 구글 시트 저장 =====================

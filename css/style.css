@@ -1353,18 +1353,26 @@ body.modal-open {
 .modal-backdrop {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: max(12px, var(--safe-top)) 16px max(12px, var(--safe-bottom));
   background: rgba(15, 23, 42, 0.62);
   backdrop-filter: blur(4px);
+  overflow: hidden;
+  touch-action: pan-y;
 }
 
 .modal-card {
   width: 100%;
   max-width: 460px;
+  max-height: 88vh;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
   border-radius: 20px;
   background: #ffffff;
   box-shadow: var(--shadow-lg);
@@ -1384,6 +1392,7 @@ body.modal-open {
 }
 
 .modal-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1409,7 +1418,13 @@ body.modal-open {
 }
 
 .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 20px 20px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .modal-zone-tag {
@@ -1485,7 +1500,10 @@ body.modal-open {
 }
 
 .modal-footer {
-  padding: 10px 20px 20px;
+  flex-shrink: 0;
+  padding: 12px 20px 18px;
+  background: #ffffff;
+  border-top: 1px solid var(--border-soft);
 }
 
 .modal-footer--stack {
@@ -1493,11 +1511,16 @@ body.modal-open {
   flex-direction: column;
   gap: 8px;
   padding: 0;
+  border-top: none;
 }
 
 .modal-card--timeout {
   padding: 26px 22px 22px;
   text-align: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .timeout-icon {
@@ -1748,5 +1771,92 @@ body.modal-open {
 
   .zoom-btn--reset {
     font-size: 11.5px;
+  }
+}
+
+/* 화면 높이가 낮은 가로 모드(카카오톡 인앱 브라우저 등) 모달 최적화 */
+@media (max-height: 500px) {
+  .modal-backdrop {
+    padding: 8px 14px;
+  }
+
+  .modal-card {
+    max-width: 540px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 9px 16px;
+  }
+
+  .modal-badge {
+    font-size: 13px;
+  }
+
+  .modal-time-badge {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .modal-body {
+    padding: 12px 16px 10px;
+  }
+
+  .modal-zone-tag {
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  .modal-title {
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.32;
+  }
+
+  .feedback-box {
+    padding: 9px 12px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+  }
+
+  .feedback-box:last-child {
+    margin-bottom: 0;
+  }
+
+  .feedback-box__label {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .feedback-box__text {
+    font-size: 13px;
+    line-height: 1.42;
+  }
+
+  .modal-footer {
+    padding: 8px 16px 10px;
+  }
+
+  .modal-footer .btn--lg {
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 11px;
+  }
+
+  .modal-card--timeout {
+    padding: 14px 18px 14px;
+  }
+
+  .timeout-icon {
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+
+  .modal-desc-center {
+    margin-bottom: 12px;
+    font-size: 13px;
   }
 }
